@@ -23,6 +23,24 @@ body {
   overflow-x: hidden;
 }
 
+.line {
+  width: 100vw;
+  background: var(--brand-bg);
+}
+
+#custom-cursor {
+  mix-blend-mode: normal;
+  background-color: var(--brand-text);
+  opacity: 0.8;
+}
+#custom-cursor.cursor-active {
+  opacity: 1;
+  background-color: var(--brand-text);
+}
+#custom-cursor.cursor-active .cursor-label {
+  color: var(--brand-bg);
+}
+
 h1,
 h2,
 h3,
@@ -59,6 +77,7 @@ div {
 }
 .brand-header a.nav-link {
   color: var(--brand-text) !important;
+  letter-spacing: 0.15rem;
 }
 .brand-header .nav-link::after {
   background-color: var(--brand-text) !important;
@@ -80,7 +99,8 @@ div {
 }
 
 .plate {
-  min-height: var(--screen);
+  /* min-height: var(--screen); */
+  height: auto;
   border-top: 1px solid var(--rule);
   box-sizing: border-box;
   display: flex;
@@ -131,6 +151,7 @@ div {
    Full lockup PNG, nothing else on screen.
    --------------------------------------------------- */
 .plate-hero .media {
+  height: var(--screen);
   padding: 6vh 21vw 12vh 21vw;
 }
 
@@ -199,7 +220,7 @@ div {
    --------------------------------------------------- */
 .plate-colors {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(25vw, 1fr));
   align-items: stretch;
 }
 .color-col {
@@ -292,7 +313,7 @@ div {
 }
 .versatility-card {
   border-left: 1px solid var(--rule);
-  border-top: 1px solid var(--rule);
+  /* border-top: 1px solid var(--rule); */
   padding: 7.2vw;
   display: flex;
   align-items: center;
@@ -392,6 +413,7 @@ div {
   }
 
   .nav-menu {
+    background-color: var(--brand-bg) !important;
     background-image: none;
     filter: none;
   }

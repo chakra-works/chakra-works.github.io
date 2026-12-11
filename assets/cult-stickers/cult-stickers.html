@@ -21,7 +21,7 @@
     <header id="main-header" class="brand-header">
         <nav class="navbar">
             <a href="../../index.html" class="nav-branding splash-trigger" data-bg="#F2F0EF" data-cursor-label="Home">
-                <span role="img" aria-label="Main logo" class="nav-logo brand-logo"></span>
+                <img src="logo.svg" alt="Chkra Logo" class="nav-logo" />
             </a>
             <ul class="nav-menu brand-menu">
                 <li class="nav-item">
@@ -42,8 +42,10 @@
         <!-- 1 — Hero lockup: logo + wordmark + tagline, one file, nothing else -->
         <section class="plate plate-hero full-bleed reveal">
             <div class="media contain">
-                <img src="./cult-stickers-wordmark-desktop.svg" class="show-desktop" alt="Cult Stickers — logo and wordmark" />
-                <img src="./cult-stickers-wordmark-mobile.svg" class="show-mobile" alt="Cult Stickers — logo and wordmark" />
+                <img src="./cult-stickers-wordmark-desktop.svg" class="show-desktop"
+                    alt="Cult Stickers — logo and wordmark" />
+                <img src="./cult-stickers-wordmark-mobile.svg" class="show-mobile"
+                    alt="Cult Stickers — logo and wordmark" />
             </div>
         </section>
 
@@ -51,7 +53,8 @@
         <section class="plate plate-intro padded reveal">
             <div class="intro-media">
                 <div class="media contain">
-                    <img loading="lazy" decoding="async" src="./cult-stickers-main.svg" alt="Cult Stickers logo mark" style="padding: 0vh 6vw"/>
+                    <img loading="lazy" decoding="async" src="./cult-stickers-main.svg" alt="Cult Stickers logo mark"
+                        style="padding: 0vh 6vw" />
                 </div>
             </div>
             <div class="intro-info">
@@ -68,48 +71,20 @@
                     </div>
                 </div>
                 <p class="meta-desc">
-                    An affordable, youth-focused brand blending playful occult art with bold designs to personalize everyday items.
+                    An affordable, youth-focused brand blending playful occult art with bold designs to personalize
+                    everyday items.
                 </p>
             </div>
         </section>
 
         <!-- 4 — Colors -->
         <section class="plate plate-colors reveal">
-            <div class="color-col" style="background-color: var(--color-1)">
-                <div class="color-name" style="color: var(--color-1-text)">
-                    Bright Red
-                </div>
-                <p class="color-desc" style="color: var(--color-1-text)">
-                    Primary foreground — used in logos and major illustrative elements.
-                </p>
-                <div class="color-codes" style="border-top: 1px solid var(--color-1-text)">
-                    <span style="color: var(--color-1-text)">HEX F63B4A</span>
-                    <span style="color: var(--color-1-text)">RGB 246, 59, 74</span>
-                    <span style="color: var(--color-1-text)">CMYK 0, 75, 69, 5</span>
-                </div>
-            </div>
-
-            <div class="color-col" style="background-color: var(--color-2)">
-                <div class="color-name" style="color: var(--color-2-text)">
-                    Soft Yellow
-                </div>
-                <p class="color-desc" style="color: var(--color-2-text)">
-                    Primary surface — used across layouts, packaging and print to
-                    maximize legibility.
-                </p>
-                <div class="color-codes" style="border-top: 1px solid var(--color-2-text)">
-                    <span style="color: var(--color-2-text)">HEX F5EAB3</span>
-                    <span style="color: var(--color-2-text)">RGB 245, 234, 179</span>
-                    <span style="color: var(--color-2-text)">CMYK 0, 4, 26, 5</span>
-                </div>
-            </div>
-
             <div class="color-col" style="background-color: var(--color-3)">
                 <div class="color-name" style="color: var(--color-3-text)">
                     Deep Magenta
                 </div>
                 <p class="color-desc" style="color: var(--color-3-text)">
-                    Secondar foreground, used in typography and to highlight key elements or create visual contrast.
+                    Primary foreground — used in typography and key elements.
                 </p>
                 <div class="color-codes" style="border-top: 1px solid var(--color-3-text)">
                     <span style="color: var(--color-3-text)">HEX 590B58</span>
@@ -118,6 +93,34 @@
                 </div>
             </div>
 
+            
+            <div class="color-col" style="background-color: var(--color-2)">
+                <div class="color-name" style="color: var(--color-2-text)">
+                    Soft Yellow
+                </div>
+                <p class="color-desc" style="color: var(--color-2-text)">
+                    Primary surface — used across layouts, packaging and print.
+                </p>
+                <div class="color-codes" style="border-top: 1px solid var(--color-2-text)">
+                    <span style="color: var(--color-2-text)">HEX F5EAB3</span>
+                    <span style="color: var(--color-2-text)">RGB 245, 234, 179</span>
+                    <span style="color: var(--color-2-text)">CMYK 0, 4, 26, 5</span>
+                </div>
+            </div>
+            
+            <div class="color-col" style="background-color: var(--color-1)">
+                <div class="color-name" style="color: var(--color-1-text)">
+                    Bright Red
+                </div>
+                <p class="color-desc" style="color: var(--color-1-text)">
+                    Secondary foreground, used in logos and major illustrative elements.
+                </p>
+                <div class="color-codes" style="border-top: 1px solid var(--color-1-text)">
+                    <span style="color: var(--color-1-text)">HEX F63B4A</span>
+                    <span style="color: var(--color-1-text)">RGB 246, 59, 74</span>
+                    <span style="color: var(--color-1-text)">CMYK 0, 75, 69, 5</span>
+                </div>
+            </div>
         </section>
 
         <!-- 5 — Typography -->
@@ -148,22 +151,31 @@
 
         <!-- 6 — Logo versatility -->
         <section class="plate plate-versatility full-bleed reveal">
-        <div class="versatility-card on-light">
-          <div class="media contain">
-            <img loading="lazy" decoding="async" src="./cult-stickers-black.svg" alt="Cult Stickers primary mark" />
-          </div>
-        </div>
-        <div class="versatility-card on-dark">
-          <div class="media contain">
-            <img loading="lazy" decoding="async" src="./cult-stickers-white.svg" alt="Cult Stickers secondary mark" />
-          </div>
-        </div>
-        <div class="versatility-card" style="background-color: var(--color-2)">
-          <div class="media contain">
-            <img loading="lazy" decoding="async" src="./cult-stickers-main.svg" alt="Cult Stickers mark, on Soft Yellow" />
-          </div>
-        </div>
-      </section>
+            <div class="versatility-card" style="background-color: var(--color-2)">
+                <div class="media contain">
+                    <img loading="lazy" decoding="async" src="./cult-stickers-main.svg"
+                        alt="Cult Stickers mark, on Soft Yellow" />
+                </div>
+            </div>
+            <div class="versatility-card on-dark">
+                <div class="media contain">
+                    <img loading="lazy" decoding="async" src="./cult-stickers-yellow.svg"
+                        alt="Cult Stickers secondary mark" />
+                </div>
+            </div>
+            <div class="versatility-card on-light">
+                <div class="media contain">
+                    <img loading="lazy" decoding="async" src="./cult-stickers-black.svg"
+                        alt="Cult Stickers primary mark" />
+                </div>
+            </div>
+            <div class="versatility-card on-black">
+                <div class="media contain">
+                    <img loading="lazy" decoding="async" src="./cult-stickers-white.svg"
+                        alt="Cult Stickers primary mark" />
+                </div>
+            </div>
+        </section>
 
         <!-- 7+ — Applications, one composition per plate -->
         <!-- <section class="plate plate-application full-bleed reveal mobile-crop">
@@ -198,12 +210,12 @@
         <section class="plate plate-closing">
             <p class="closing-note">
                 This project has been archived. Some external links and live assets
-          may no longer be available.
+                may no longer be available.
             </p>
             <div class="closing-links">
                 <a href="../../index.html#work-section" class="splash-trigger" data-bg="#F2F0EF"
                     data-cursor-label="Home">← Back to Home</a>
-                <a href="#top" data-cursor-label="Scroll Up"> • Back to Top • </a>
+                <a href="#top" data-cursor-label="Scroll&#10;Up"> • Back to Top • </a>
                 <a href="../../about.html#contact" class="splash-trigger" data-bg="#F2F0EF"
                     data-cursor-label="Talk">Contact ↗</a>
             </div>
