@@ -1,270 +1,67 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About | Subhodeep Chakraborty</title>
-    <meta name="description" content="Learn about Subhodeep Chakraborty, a brand identity, web design and social media systems designer based in Kolkata, India." />
-    <link rel="canonical" href="https://chkradesign.github.io/about.html" />
-    <meta property="og:title" content="About | Subhodeep Chakraborty" />
-    <meta property="og:description" content="About Subhodeep Chakraborty, brand identity designer based in Kolkata, India." />
-    <meta property="og:image" content="https://chkradesign.github.io/assets/pic.jpeg" />
-    <meta property="og:url" content="https://chkradesign.github.io/about.html" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Subhodeep Chakraborty" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="About | Subhodeep Chakraborty" />
-    <meta name="twitter:description" content="About Subhodeep Chakraborty, brand identity designer based in Kolkata, India." />
-    <meta name="twitter:image" content="https://chkradesign.github.io/assets/pic.jpeg" />
-    <link rel="icon" type="image/svg+xml" href="/assets/chkra.svg" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="about.css" />
-  </head>
-  <body>
-    <div class="overlay">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Subhodeep Chakraborty</title>
+<meta name="description" content="About Subhodeep Chakraborty, an independent visual designer building brand identities, websites and social media for small businesses. Get in touch to start a project.">
+<meta name="theme-color" content="#f6f5f2">
+<link rel="icon" href="chakra.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="grid nav">
+  <a class="nav__home" href="index.html"><img src="chakra.svg" alt="Chakra, home" width="80" height="32"></a>
+  <nav class="nav__links" aria-label="Main">
+    <a class="ul" href="about.html" aria-current="page">About</a>
+    <a class="ul" href="about.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="grid about">
+    <div class="media about__photo">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=1200&amp;q=75" alt="Portrait of the designer" width="1200" height="1500">
     </div>
-    <div id="custom-cursor"><span class="cursor-label"></span></div>
-
-    <header id="main-header" class="noise">
-      <nav class="navbar">
-        <a
-          href="index.html"
-          class="nav-branding splash-trigger"
-          data-bg="#F2F0EF"
-          data-cursor-label="Home"
-          ><img src="assets/logo.svg" alt="Chkra Logo" class="nav-logo"
-        /></a>
-        <ul class="nav-menu">
-          <li class="nav-item">
-            <a
-              href="index.html#work-section"
-              class="nav-link splash-trigger"
-              data-bg="#F2F0EF"
-              >WORK ↗</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="about.html" class="nav-link" aria-current="page"
-              >ABOUT ↗</a
-            >
-          </li>
-        </ul>
-        <div class="hamburger" role="button" tabindex="0" aria-label="Toggle navigation" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Hero: quiet — name, role, one line. No headline statement here. -->
-    <section class="hero noise about-hero">
-      <div class="hero-content">
-        <h2 class="section-title" style="color: #F2F0EF;">ABOUT</h2>
-        <h1 class="about-name">Subhodeep Chakraborty</h1>
-        <p class="about-role">Brand Identity, Web Design, Social Media Systems Designer based out of Kolkata, India.</p>
-        <p class="about-role">
-          I don't tell brands who to be — I find out who they truly are, then help
-          shape that visually. Most identities are decorative: a logo, a palette,
-          a mood board that looks good in a pitch and falls apart everywhere else.
-          Mine are systems, considered enough to hold up in a boardroom and rugged
-          enough to survive contact with the real world — packaging lines,
-          storefronts, social feeds, and the hundred small decisions no deck ever
-          anticipates.
-        </p>
-      </div>
-      <div class="about-photo-frame">
-        <img src="assets/pic.jpeg" alt="Subhodeep Chakraborty" />
-      </div>
-    </section>
-    
-    <h2 class="section-title">HOW I WORK</h2>
-    <div class="process-list">
-      <div class="process-item reveal">
-        <span class="process-number">01</span>
-        <div>
-          <div class="process-title">Discover</div>
-          <p class="process-desc">
-            Interviews, category audits, and a hard look at the competitive
-            landscape — finding out who the brand actually is before deciding
-            who it should look like.
-          </p>
-        </div>
-      </div>
-      <div class="process-item reveal">
-        <span class="process-number">02</span>
-        <div>
-          <div class="process-title">Define</div>
-          <p class="process-desc">
-            Positioning, voice, and a visual strategy that ties back to the
-            business — not a mood board chosen because it felt nice.
-          </p>
-        </div>
-      </div>
-      <div class="process-item reveal">
-        <span class="process-number">03</span>
-        <div>
-          <div class="process-title">Design</div>
-          <p class="process-desc">
-            The mark, the system, and the full set of applications — built
-            systematically enough that anyone on your team can extend it
-            correctly without me in the room.
-          </p>
-        </div>
-      </div>
-      <div class="process-item reveal">
-        <span class="process-number">04</span>
-        <div>
-          <div class="process-title">Deliver</div>
-          <p class="process-desc">
-            Guidelines, source files, and a launch-ready kit, plus a walkthrough
-            so the brand can run with it from day one.
-          </p>
-        </div>
-      </div>
+    <div class="about__info">
+      <p class="label">About</p>
+      <h1>Subhodeep Chakraborty</h1>
+      <p class="about__role">Independent visual designer building brand identities, websites and social media for small businesses.</p>
+      <p class="about__bio">I work with founders and small teams who want their business to look as considered as it feels. My process is simple: listen closely, design with restraint, and build only what the brand needs. From a first logo to a full website, I care about clarity, consistency and craft.</p>
+      <a class="link" href="#contact">Start a project</a>
     </div>
+  </section>
 
-    <h2 id="contact" class="section-title">LET'S TALK</h2>
-    <section class="contact-block">
-      <div class="contact-grid">
-        <div class="reveal">
-          <div class="contact-info-item">
-            <span class="contact-info-label">Email</span>
-            <a
-              class="contact-info-value"
-              href="mailto:chkrabortysubho678@gmail.com"
-              data-cursor-label="Email"
-              >chkrabortysubho678@gmail.com</a
-            >
-          </div>
-          <div class="contact-info-item">
-            <span class="contact-info-label">Based In</span>
-            <p class="contact-info-value" style="border-bottom: none">
-              India — working with clients worldwide
-            </p>
-          </div>
-          <div class="contact-info-item">
-            <span class="contact-info-label">Elsewhere</span>
-            <div
-              class="social-icons"
-              style="justify-content: flex-start; margin-top: 0.4rem"
-            >
-              <a href="https://www.behance.net/subhodeepchakro" aria-label="Behance"
-                ><img
-                  src="assets/socials/Behance.png"
-                  alt="Behance"
-                  style="filter: invert(0) brightness(0); opacity: 0.75"
-              /></a>
-              <a href="https://instagram.com/chakro.png" aria-label="Instagram"
-                ><img
-                  src="assets/socials/Instagram.png"
-                  alt="Instagram"
-                  style="filter: invert(0) brightness(0); opacity: 0.75"
-              /></a>
-              <a href="https://in.linkedin.com/in/chakrabortysubho" aria-label="LinkedIn"
-                ><img
-                  src="assets/socials/LinkedIn.png"
-                  alt="LinkedIn"
-                  style="filter: invert(0) brightness(0); opacity: 0.75"
-              /></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <!-- NOTE: GitHub Pages can't process form submissions server-side.
-             Point this form's action at a form backend (Formspree, Getform,
-             Web3Forms, etc.) so submissions actually reach an inbox. Until
-             then, the mailto link on the left is the guaranteed-working
-             way for someone to reach you. -->
-          <!-- <form class="contact-form" action="#" method="POST">
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Your name"
-                  required
-                />
-              </div>
-              <div class="form-field">
-                <label for="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="you@company.com"
-                  required
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="company">Company</label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  placeholder="ACME Inc."
-                />
-              </div>
-              <div class="form-field">
-                <label for="budget">Project Budget</label>
-                <input
-                  type="text"
-                  id="budget"
-                  name="budget"
-                  placeholder="Optional"
-                />
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="message">Project</label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="What are you building, and what does the brand need to do?"
-                required
-              ></textarea>
-            </div>
-            <button type="submit" class="form-submit" data-cursor-label="Send">
-              Send Message ↗
-            </button>
-            <p class="form-note">
-              Or skip the form and email directly — whichever's faster for you.
-            </p>
-          </form> -->
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-    <div class="social-icons" role="group" aria-label="Social links">
-      <a href="https://www.behance.net/subhodeepchakro" aria-label="Behance"><img src="assets/socials/Behance.png" alt="" /></a>
-      <a href="https://www.instagram.com/chakro.png/" aria-label="Instagram"><img src="assets/socials/Instagram.png" alt="" /></a>
-      <a href="https://www.linkedin.com/in/chakrabortysubho" aria-label="LinkedIn"><img src="assets/socials/LinkedIn.png" alt="" /></a>
-      <a href="mailto:chkrabortysubho678@gmail.com" aria-label="Email"><img src="assets/socials/Mail.png" alt="" /></a>
+  <section class="grid rule contact" id="contact">
+    <div class="contact__intro">
+      <p class="label">Contact</p>
+      <h2>Let's build your brand.</h2>
+      <p>Tell me a little about your business and what you need. I usually reply within two working days.</p>
     </div>
-    <p>© 2026 Subhodeep Chakraborty</p>
-  </footer>
+    <form class="form" data-contact-form data-email="hello@example.com">
+      <div class="field"><label class="label" for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label class="label" for="contact-info">Contact</label><input id="contact-info" name="contact" placeholder="Email or phone number" required></div>
+      <div class="field"><label class="label" for="message">Project overview</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <button class="btn" type="submit">Send message →</button>
+      <p class="form__status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+<footer class="grid rule foot">
+  <p class="foot__copy">© 2026 Subhodeep Chakraborty</p>
+  <ul class="soc">
+    <li><a href="https://www.behance.net/" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="15.5">Bē</text></svg></a></li>
+    <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="15.5">in</text></svg></a></li>
+    <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a></li>
+    <li><a href="mailto:hello@example.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+  </ul>
+</footer>
+</body>
 </html>
