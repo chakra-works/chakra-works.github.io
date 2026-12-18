@@ -1,0 +1,636 @@
+/* Shared brand case-study structure */
+
+.case-study {
+  overflow-x: hidden;
+}
+
+.brand .case {
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.brand .spec,
+.brand .swatch,
+.brand .app {
+  box-sizing: border-box;
+}
+
+.brand .note,
+.brand .note:nth-child(3) {
+  grid-column: span 4;
+}
+
+.brand .swatch {
+  grid-column: span 4;
+  aspect-ratio: 16 / 8.4;
+  justify-content: space-between;
+}
+
+.brand .swatch strong {
+  font-family: var(--brand-sans, var(--brand-font));
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+
+.brand .swatch span {
+  font-family: var(--brand-sans, var(--brand-font));
+  font-size: .75rem;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.brand .app .media {
+  flex: none;
+  height: auto;
+  aspect-ratio: auto !important;
+  background: transparent;
+}
+
+.brand .app .media img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand .app.app--full .media,
+.brand .app.app--wide .media,
+.brand .app.app--tall .media {
+  height: auto;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.brand .app--half {
+  grid-column: span 6;
+}
+
+.brand .app--half .media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.brand .app--half .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand .cover {
+  aspect-ratio: 16 / 7;
+}
+
+.brand .cover img {
+  object-fit: cover;
+}
+
+.brand .panel--logo {
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.brand .panel--logo img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.brand .panel--half.panel--logo img {
+  width: 72%;
+  height: 72%;
+  max-width: 13rem;
+  max-height: 13rem;
+  justify-self: center;
+  align-self: center;
+}
+
+.brand .panel--cover {
+  isolation: isolate;
+}
+
+.brand .panel--cover > img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  filter: sepia(.65) saturate(.85) hue-rotate(-8deg);
+  opacity: .72;
+}
+
+.brand .panel--cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(119, 61, 36, .72);
+  mix-blend-mode: multiply;
+}
+
+.brand .panel--cover .panel--cover-logo {
+  position: relative;
+  z-index: 2;
+  width: 46%;
+  height: 46%;
+  max-width: 10rem;
+  max-height: 10rem;
+  object-fit: contain;
+}
+
+.brand .panel--logo img {
+  display: block;
+  margin: auto;
+  object-position: center;
+}
+
+.brand .meaning {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.brand .meaning img {
+  object-fit: contain;
+  background: #f3f3ef;
+}
+
+.brand .quote p {
+  font-family: inherit;
+}
+
+.brand .spec {
+  color: #111;
+  background: transparent;
+  border: 0;
+}
+
+.brand .spec--sans {
+  color: #111;
+  background: transparent;
+}
+
+.brand .spec__set {
+  color: inherit;
+}
+
+.case-ctas {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 0;
+}
+
+.cta {
+  position: relative;
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  color: #111;
+  text-decoration: none;
+  background: transparent;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.cta + .cta {
+  border-left: 0;
+  background: transparent;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: #fff;
+  background: #111;
+}
+
+.cta:hover .label,
+.cta:hover strong,
+.cta:hover .cta__arrow,
+.cta:focus-visible .label,
+.cta:focus-visible strong,
+.cta:focus-visible .cta__arrow {
+  color: #fff;
+}
+
+.cta strong {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  margin-top: .15rem;
+  line-height: 1.1;
+}
+
+.cta .label {
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.cta__arrow {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: 1.5rem;
+}
+
+.case-study .foot {
+  margin-top: 0;
+}
+
+/* Shared plate structure used by existing brand pages */
+.brand-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--brand-bg, #fff);
+}
+
+.brand-header .navbar {
+  max-width: 1440px;
+  height: 5rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+}
+
+.brand-header .nav-logo {
+  width: 5.5rem;
+  height: auto;
+}
+
+.brand-header .nav-menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-header .nav-link {
+  color: var(--brand-text, #111);
+  text-decoration: none;
+  font-size: .75rem;
+  letter-spacing: .08em;
+}
+
+.brand-plates {
+  background: var(--brand-bg, #fff);
+  color: var(--brand-text, #111);
+  font-family: var(--brand-font-body, sans-serif);
+}
+
+.brand-plates .plate {
+  max-width: 1440px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgb(0 0 0 / .12);
+}
+
+.brand-plates .full-bleed {
+  max-width: none;
+}
+
+.brand-plates .padded {
+  padding: clamp(2rem, 6vw, 6rem);
+}
+
+.brand-plates .media {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-plates .media.contain {
+  min-height: 32rem;
+  display: grid;
+  place-items: center;
+}
+
+.brand-plates .media img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.brand-plates .show-mobile {
+  display: none;
+}
+
+.plate-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.brand-heading,
+.plate h1,
+.plate h2,
+.plate h3,
+.plate-type,
+.color-name,
+.type-specimen {
+  font-family: var(--brand-font-heading, sans-serif);
+}
+
+.meta-panel {
+  display: grid;
+  border-top: 1px solid currentColor;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid rgb(0 0 0 / .16);
+  font-size: .75rem;
+}
+
+.meta-desc {
+  max-width: 32rem;
+  line-height: 1.5;
+}
+
+.plate-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 32rem;
+}
+
+.color-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+.color-name {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+}
+
+.color-desc {
+  max-width: 22rem;
+  line-height: 1.5;
+}
+
+.color-codes {
+  display: grid;
+  gap: .35rem;
+  padding-top: .75rem;
+  font-size: .6875rem;
+}
+
+.plate-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 28rem;
+}
+
+.type-col {
+  display: grid;
+  align-content: space-between;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  border-right: 1px solid rgb(0 0 0 / .12);
+}
+
+.type-col:last-child {
+  border-right: 0;
+}
+
+.type-specimen {
+  font-size: clamp(6rem, 14vw, 12rem);
+  line-height: .8;
+}
+
+.type-caption {
+  display: grid;
+  gap: .5rem;
+}
+
+.type-role,
+.type-name,
+.type-sample {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .case-study {
+    overflow-x: hidden;
+  }
+
+  .brand .head {
+    padding-top: 10vh;
+    margin-top: 0;
+  }
+
+  .brand .head__crumb {
+    margin-bottom: .15rem;
+  }
+
+  .brand .head h1 {
+    margin-top: 0;
+    font-size: clamp(2.5rem, 13vw, 4.25rem);
+  }
+
+  .brand .head__lead,
+  .brand .lead,
+  .brand .quote p {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .brand .meta {
+    margin-top: 2rem;
+  }
+
+  .brand .meta > div {
+    grid-column: 1 / -1;
+  }
+
+  .brand .meta dd {
+    margin-top: .15rem;
+  }
+
+  .brand .case {
+    margin-top: clamp(2.25rem, 8vw, 3.25rem);
+  }
+
+  .brand .case > h2 {
+    font-size: .75rem;
+  }
+
+  .brand *,
+  .brand-plates * {
+    min-width: 0;
+  }
+
+  .brand .cover {
+    aspect-ratio: 16 / 10;
+  }
+
+  .brand .panel--logo {
+    padding: 1.25rem;
+  }
+
+  .brand .panel--half.panel--logo img {
+    width: 62%;
+    height: 62%;
+    max-width: 9.5rem;
+    max-height: 9.5rem;
+  }
+
+  .brand .meaning {
+    aspect-ratio: 1 / 1;
+  }
+
+  .brand .swatch {
+    grid-column: 1 / -1;
+    min-height: 6.5rem;
+    aspect-ratio: auto;
+    padding: 1rem;
+  }
+
+  .brand .swatch strong {
+    font-size: 1rem;
+  }
+
+  .brand .swatch span {
+    font-size: .6875rem;
+  }
+
+  .brand .note,
+  .brand .note:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .brand .note {
+    margin: 0;
+    padding: .8rem 0;
+  }
+
+  .brand .note + .note {
+    border-top: 1px solid #d7d1be;
+  }
+
+  .brand .note .label {
+    margin-bottom: .35rem;
+    font-size: .625rem;
+    line-height: 1.2;
+    letter-spacing: .12em;
+  }
+
+  .brand .note p:last-child {
+    font-size: .9375rem;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+  }
+
+  .brand .spec {
+    grid-column: span 6;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .brand .spec__aa {
+    font-size: clamp(3.25rem, 16vw, 5.25rem);
+  }
+
+  .brand .spec__name {
+    font-size: 1rem;
+  }
+
+  .brand .spec__set {
+    font-size: .5625rem;
+    line-height: 1.55;
+  }
+
+  .brand .app {
+    gap: .5rem;
+  }
+
+  .brand .app--half {
+    grid-column: 1 / -1;
+  }
+
+  .brand .app--half .media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .brand .app--full,
+  .brand .app--wide,
+  .brand .app--tall,
+  .brand .app--half {
+    width: 100%;
+  }
+
+  .brand .quote {
+    margin-bottom: 2.5rem;
+  }
+
+  .case-ctas {
+    border-top: 1px solid #d8d8d8;
+    margin-top: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .cta {
+    min-height: 5.75rem;
+  }
+
+  .cta strong {
+    font-size: 1.25rem;
+  }
+
+  .cta + .cta {
+    border-top: 1px solid #d8d8d8;
+  }
+
+  .brand-header .navbar {
+    height: 4rem;
+  }
+
+  .brand-header .nav-menu {
+    gap: 1rem;
+  }
+
+  .brand-plates .padded {
+    padding: 1.25rem;
+  }
+
+  .brand-plates .media.contain {
+    min-height: 18rem;
+  }
+
+  .brand-plates .show-desktop {
+    display: none;
+  }
+
+  .brand-plates .show-mobile {
+    display: block;
+  }
+
+  .plate-intro,
+  .plate-colors,
+  .plate-type {
+    grid-template-columns: 1fr;
+  }
+
+  .plate-colors {
+    min-height: 0;
+  }
+
+  .color-col {
+    min-height: 18rem;
+  }
+
+  .type-col {
+    min-height: 18rem;
+    border-right: 0;
+    border-bottom: 1px solid rgb(0 0 0 / .12);
+  }
+}

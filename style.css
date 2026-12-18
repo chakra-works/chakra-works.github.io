@@ -206,8 +206,8 @@ a {
 }
 
 .soc svg {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -258,8 +258,7 @@ a {
 }
 
 .work__head>:last-child {
-  grid-column: 7/-1;
-  text-align: right
+  grid-column: 1/7
 }
 
 .work {
@@ -864,6 +863,16 @@ a {
   .soc {
     order: -1;
     justify-content: flex-start
+  }
+
+  .soc a {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .soc svg {
+    width: 12px;
+    height: 12px;
   }
 
   .hero h1 {

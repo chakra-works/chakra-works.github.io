@@ -1,21 +1,48 @@
-/* ==========================================================================
-   INDICURATE TOKENS
-   ========================================================================== */
+/* Indicurate-specific tokens and presentation overrides */
 
 :root {
-  /* Global Brand Identity */
   --brand-bg: #EDE7D4;
   --brand-text: #773D24;
   --brand-font-heading: 'EB Garamond', serif;
   --brand-font-body: 'Josefin Sans', sans-serif;
 
-  /* Box 4 Swatch Colors and their readable text counterparts */
   --color-1: #585029;
   --color-1-text: #EDE7D4;
-  
   --color-2: #EDE7D4;
   --color-2-text: #773D24;
-  
   --color-3: #773D24;
   --color-3-text: #EDE7D4;
+}
+
+.indicurate {
+  --brand-font: 'EB Garamond', Georgia, serif;
+  --brand-sans: 'Josefin Sans', sans-serif;
+  --brand: #773D24;
+  --brand-light: #EDE7D4;
+  --brand-ink: #585029;
+}
+
+.indicurate .spec--serif,
+.indicurate .panel--wide.panel--logo {
+  font-family: var(--brand-font);
+}
+
+.indicurate .spec--sans,
+.indicurate .swatch strong,
+.indicurate .swatch span {
+  font-family: var(--brand-sans);
+}
+
+.indicurate .panel--half.panel--light {
+  background: #EDE7D4;
+}
+
+.indicurate .panel--ink,
+.indicurate .panel--green {
+  color: #EDE7D4;
+  background: #585029;
+}
+
+.indicurate .panel--sienna {
+  background: #773D24;
 }
