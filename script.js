@@ -21,18 +21,78 @@
 (() => {
   if (
     !matchMedia("(hover: none)").matches ||
-    !("IntersectionObserver" in window)
+    !matchMedia("(max-width: 640px)").matches
   )
     return;
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) =>
-        e.target.classList.toggle("is-active", e.isIntersecting),
+
+  const cards = [...document.querySelectorAll(".card")];
+  if (!cards.length) return;
+
+  let frame = 0;
+  let hasScrolled = false;
+  const updateProminentCard = () => {
+    frame = 0;
+    if (scrollY > 0) hasScrolled = true;
+
+    if (!hasScrolled) {
+      cards.forEach((card) => card.classList.remove("is-active"));
+      return;
+    }
+
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
+    const viewportCenterX = viewportWidth / 2;
+    const viewportCenterY = viewportHeight / 2;
+    let prominent = null;
+    let prominentScore = -1;
+
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const visibleWidth = Math.max(
+        0,
+        Math.min(rect.right, viewportWidth) - Math.max(rect.left, 0),
       );
-    },
-    { rootMargin: "-40% 0px -40% 0px" },
-  );
-  document.querySelectorAll(".card").forEach((card) => io.observe(card));
+      const visibleHeight = Math.max(
+        0,
+        Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0),
+      );
+      const visibleArea = visibleWidth * visibleHeight;
+      if (!visibleArea) return;
+
+      const cardArea = rect.width * rect.height;
+      const visibility = cardArea ? visibleArea / cardArea : 0;
+      const cardCenterX = rect.left + rect.width / 2;
+      const cardCenterY = rect.top + rect.height / 2;
+      const isInFocus =
+        visibility >= 0.45 &&
+        cardCenterY >= viewportHeight * 0.25 &&
+        cardCenterY <= viewportHeight * 0.75;
+      if (!isInFocus) return;
+
+      const distance = Math.hypot(
+        cardCenterX - viewportCenterX,
+        cardCenterY - viewportCenterY,
+      );
+      const score = visibility * 2 - distance / Math.max(viewportHeight, 1);
+
+      if (score > prominentScore) {
+        prominentScore = score;
+        prominent = card;
+      }
+    });
+
+    cards.forEach((card) =>
+      card.classList.toggle("is-active", card === prominent),
+    );
+  };
+  const scheduleUpdate = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(updateProminentCard);
+  };
+
+  addEventListener("scroll", scheduleUpdate, { passive: true });
+  addEventListener("resize", scheduleUpdate);
+  scheduleUpdate();
 })();
 
 /* Contact form: open a pre-filled email */

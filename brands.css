@@ -260,7 +260,7 @@
 }
 
 .brand-header .nav-logo {
-  width: 5.5rem;
+  width: 7.25rem;
   height: auto;
 }
 
@@ -419,6 +419,10 @@
 }
 
 @media (max-width: 640px) {
+  .brand-header .nav-logo {
+    width: 6.25rem
+  }
+
   .case-study {
     overflow-x: hidden;
   }
@@ -591,11 +595,22 @@
   }
 
   .brand-header .navbar {
-    height: 4rem;
+    height: 3.5rem;
   }
 
   .brand-header .nav-menu {
     gap: 1rem;
+  }
+
+  .brand-header .nav-branding,
+  .brand-header .nav-link {
+    min-height: 44px;
+  }
+
+  .brand-header .nav-branding,
+  .brand-header .nav-link {
+    display: inline-flex;
+    align-items: center
   }
 
   .brand-plates .padded {

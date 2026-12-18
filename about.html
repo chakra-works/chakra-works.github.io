@@ -17,7 +17,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="grid nav">
-  <a class="nav__home" href="index.html"><img src="assets/logo.svg" alt="Chakra, home" width="80" height="32"></a>
+  <a class="nav__home" href="index.html" aria-label="Chakra, home"><img src="assets/chakra-logo.svg" alt="" width="185" height="48"></a>
   <nav class="nav__links" aria-label="Main">
     <a class="ul" href="about.html" aria-current="page">About</a>
     <a class="ul" href="about.html#contact">Contact</a>
@@ -34,7 +34,7 @@
       <h1>Subhodeep Chakraborty</h1>
       <p class="about__role">Independent visual designer building brand identities, websites and social media for small businesses.</p>
       <p class="about__bio">I work with founders and small teams who want their business to look as considered as it feels. My process is simple: listen closely, design with restraint, and build only what the brand needs. From a first logo to a full website, I care about clarity, consistency and craft.</p>
-      <a class="link" href="#contact">Start a project</a>
+      <a class="link" href="#contact">Start a project ↓</a>
     </div>
   </section>
 
@@ -42,12 +42,12 @@
     <div class="contact__intro">
       <p class="label">Contact</p>
       <h2>Let's build your brand.</h2>
-      <p>Tell me a little about your business and what you need. I usually reply within two working days.</p>
+      <p>Tell me a little about your business and what you need. I usually reply within one day.</p>
     </div>
     <form class="form" data-contact-form data-email="hello@example.com">
-      <div class="field"><label class="label" for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label class="label" for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="What I should call you" required></div>
       <div class="field"><label class="label" for="contact-info">Contact</label><input id="contact-info" name="contact" placeholder="Email or phone number" required></div>
-      <div class="field"><label class="label" for="message">Project overview</label><textarea id="message" name="message" rows="5" required></textarea></div>
+      <div class="field"><label class="label" for="message">Project overview</label><textarea id="message" name="message" rows="5" placeholder="Any and all information you can share about your project" required></textarea></div>
       <button class="btn" type="submit">Send message →</button>
       <p class="form__status" aria-live="polite"></p>
     </form>

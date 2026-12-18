@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="grid nav">
-    <a class="nav__home" href="index.html"><img src="assets\logo.svg" alt="Chakra, home" width="80" height="32"></a>
+    <a class="nav__home" href="index.html" aria-label="Chakra, home"><img src="assets/chakra-logo.svg" alt="" width="185" height="48"></a>
     <nav class="nav__links" aria-label="Main">
       <a class="ul" href="about.html">About</a>
       <a class="ul" href="about.html#contact">Contact</a>
@@ -29,15 +29,16 @@
 
   <main id="main">
     <section class="grid hero">
-      <!-- <h1>Hello! I'm <img class="hero__name" src="assets\logo.svg" alt="Chakra" width="250" height="100"></h1> -->
-      <h1>Don't let your branding undersell your business.</h1>
-      <p class="hero__intro">I'm Chakra, an independent visual designer creating complete brand identities for ambitious small businesses.</p>
+      <h1>Hi, I'm <img class="hero__name" src="assets/chakra-logo.svg" alt="Chakra" width="185" height="48">, a visual designer creating complete brand identities for small businesses.</h1>
+      <!-- <p class="hero__intro">An independent visual designer working with small businesses <br>to create complete brand identities. Check out my work below!</p> -->
+      <div class="hero__actions" aria-label="Hero actions">
+        <a class="hero__cta hero__cta--primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        <a class="hero__cta" href="about.html#contact">Work with me <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
-    <section aria-labelledby="work-title">
-      <div class="grid rule work__head">
-        <h2 class="label" id="work-title">Work</h2>
-      </div>
+    <section id="work" aria-label="Selected work">
+      <div class="grid rule work__head"></div>
       <div class="grid work">
         <a class="card" href="work/indicurate.html" data-reveal>
           <div class="media card__media">
@@ -53,10 +54,24 @@
             </div>
           </div>
         </a>
+        <a class="card" href="assets/cult-stickers/cult-stickers.html" data-reveal>
+          <div class="media card__media">
+            <img
+              src="assets/cult-stickers/cover.png"
+              alt="Cult Stickers brand identity" width="1200" height="900">
+            <span class="card__logo logo--ember"><img src="assets/cult-stickers/cult-stickers-white.svg" alt="Cult Stickers"></span>
+          </div>
+          <div class="card__body">
+            <div>
+              <h3 class="card__title">Cult Stickers</h3>
+              <p class="card__meta">Brand Identity</p>
+            </div>
+          </div>
+        </a>
         <a class="card" href="assets/fynl-lnd/fl.html" data-reveal>
           <div class="media card__media">
             <img
-              src="assets/fynl-lnd/fynl-lnd.jpg"
+              src="assets/fynl-lnd/box.png"
               alt="Fynl-lnd brand identity" width="1200" height="900">
             <span class="card__logo logo--ember"><img src="assets/fynl-lnd/fynl-lnd.svg" alt="Fynl-lnd"></span>
           </div>
@@ -67,10 +82,10 @@
             </div>
           </div>
         </a>
-        <a class="card" href="brand.html" data-reveal>
+        <a class="card" href="assets/makeshift/makeshift.html" data-reveal>
           <div class="media card__media">
             <img
-              src="assets/makeshift/makeshift.jpg"
+              src="assets/makeshift/banner.png"
               alt="Makeshift brand identity" width="1200" height="900">
             <span class="card__logo logo--ember"><img src="assets/makeshift/makeshift-white.svg" alt="Makeshift"></span>
           </div>
@@ -81,10 +96,10 @@
             </div>
           </div>
         </a>
-        <a class="card" href="brand.html" data-reveal>
+        <a class="card" href="assets/urbanite/urbanite.html" data-reveal>
           <div class="media card__media">
             <img
-              src="assets/urbanite/urbanite.jpg"
+              src="assets/urbanite/product-desktop.png"
               alt="Urbanite brand identity" width="1200" height="900">
             <span class="card__logo logo--ember"><img src="assets/urbanite/urbanite-white.svg" alt="Urbanite"></span>
           </div>
