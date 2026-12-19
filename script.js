@@ -95,20 +95,72 @@
   scheduleUpdate();
 })();
 
-/* Contact form: open a pre-filled email */
+/* Contact form: submit to FormSubmit and show in-page feedback */
 (() => {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
   const status = form.querySelector(".form__status");
-  form.addEventListener("submit", (e) => {
+  const button = form.querySelector("button[type='submit']");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const name = String(data.get("name")).trim();
-    const body = `Name: ${name}\nContact: ${data.get("contact")}\n\n${data.get("message")}`;
-    const subject = `New project enquiry from ${name}`;
-    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent =
-      "Thank you! Your email app should open with your message ready to send.";
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${form.dataset.email}`,
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        },
+      );
+      const result = await response.json();
+      if (
+        !response.ok ||
+        !(
+          result.success === true ||
+          result.success === "true" ||
+          result.success === "success"
+        )
+      ) {
+        throw new Error("The form service rejected the submission.");
+      }
+      form.reset();
+      status.textContent =
+        "Message sent successfully. Thanks for reaching out — I'll contact you soon.";
+    } catch {
+      status.textContent =
+        "Sorry, your message could not be sent. Please try again or email chkrabortysubho678@gmail.com.";
+    } finally {
+      button.disabled = false;
+    }
   });
+})();
+
+/* Keep the Contact + Footer viewport anchored directly below the navbar */
+(() => {
+  const target = document.querySelector("#contact");
+  const nav = document.querySelector(".nav");
+  if (!target || !nav) return;
+
+  const scrollToContact = () => {
+    const navHeight = nav.getBoundingClientRect().height;
+    const top = target.getBoundingClientRect().top + scrollY - navHeight;
+    scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
+
+  document.querySelectorAll('a[href="#contact"], a[href="about.html#contact"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (location.pathname.endsWith("about.html") || location.pathname === "/") {
+        event.preventDefault();
+        history.replaceState(null, "", "#contact");
+        scrollToContact();
+      }
+    });
+  });
+
+  if (location.hash === "#contact") {
+    requestAnimationFrame(() => requestAnimationFrame(scrollToContact));
+  }
 })();

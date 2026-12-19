@@ -3,19 +3,199 @@
    ========================================================================== */
 
 :root {
-  /* Global Brand Identity */
   --brand-bg: #f5eab3;
   --brand-text: #590b58;
   --brand-font-heading: "Chewy", sans-serif;
   --brand-font-body: "Quicksand", sans-serif;
 
-  /* Box 4 Swatch Colors and their readable text counterparts */
   --color-1: #f63b4a;
   --color-1-text: #f5eab3;
-
   --color-2: #f5eab3;
   --color-2-text: #590b58;
-
   --color-3: #590b58;
   --color-3-text: #f5eab3;
+}
+
+.cult-stickers {
+  --brand-font: "Chewy", sans-serif;
+  --brand-sans: "Quicksand", sans-serif;
+  --brand: #590b58;
+  --brand-light: #f5eab3;
+  --brand-ink: #590b58;
+}
+
+.cult-stickers .head h1 {
+  line-height: 1;
+}
+
+.cult-stickers .cult-cover {
+  aspect-ratio: auto;
+}
+
+.brand .cult-cover img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cult-stickers .cult-logo-panel {
+  background: var(--brand-light);
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.cult-stickers .cult-logo-panel img {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 0 transparent);
+}
+
+.cult-stickers .cult-panel-red {
+  background: var(--color-1);
+}
+
+.cult-stickers .panel--logo img {
+  position: relative;
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+}
+
+.cult-stickers .cult-logo-panel {
+  color: var(--brand-text);
+  background: var(--brand-light);
+}
+
+.cult-stickers .cult-logo-panel img {
+  width: 78%;
+  height: 78%;
+}
+
+.brand .cult-photo {
+  isolation: isolate;
+}
+
+.brand .cult-photo > img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  filter: brightness(.58);
+}
+
+.brand .cult-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(89, 11, 88, .42);
+}
+
+.brand .cult-photo .cult-photo-logo {
+  position: relative;
+  z-index: 2;
+  width: 46%;
+  height: 46%;
+  max-width: 10rem;
+  max-height: 10rem;
+  object-fit: contain;
+}
+
+.cult-stickers .swatch {
+  background: var(--c);
+  color: var(--t);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.cult-stickers .swatch strong,
+.cult-stickers .swatch span {
+  color: var(--t);
+}
+
+.cult-stickers .swatch strong {
+  font-family: "Chewy", sans-serif;
+  font-weight: 400;
+}
+
+.cult-stickers .swatch span {
+  font-family: var(--brand-sans);
+}
+
+.cult-stickers .spec {
+  grid-column: span 6;
+  min-height: 20rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.cult-stickers .spec__aa {
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 1;
+}
+
+.cult-stickers .cult-spec-heading,
+.cult-stickers .cult-spec-heading .spec__aa,
+.cult-stickers .cult-spec-heading .spec__set,
+.cult-stickers .cult-spec-heading .spec__name {
+  font-family: "Chewy", sans-serif;
+}
+
+.cult-stickers .cult-spec-body,
+.cult-stickers .cult-spec-body .spec__aa,
+.cult-stickers .cult-spec-body .spec__set,
+.cult-stickers .cult-spec-body .spec__name {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+}
+
+.cult-stickers .app.app--half .media {
+  aspect-ratio: 16 / 9;
+}
+
+.cult-stickers .app--compact {
+  grid-column: span 4;
+}
+
+.cult-stickers .app--compact .media {
+  width: 100%;
+  background: var(--brand-light);
+}
+
+.cult-stickers .app--compact .media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .cult-stickers .cult-cover {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cult-stickers .cult-logo-panel {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cult-stickers .spec {
+    grid-column: 1 / -1;
+    min-height: 14rem;
+  }
+
+  .cult-stickers .app--compact {
+    grid-column: 1 / -1;
+  }
+
+  .cult-stickers .app--compact .media {
+    max-height: none;
+  }
 }

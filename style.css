@@ -50,7 +50,6 @@ h3 {
 }
 
 img {
-  /* display: block; */
   max-width: 100%;
   height: auto
 }
@@ -124,8 +123,7 @@ a {
   z-index: 10;
   height: var(--nav);
   align-items: center;
-  background: var(--bg);
-  /* margin-bottom: 16vh; */
+  background: var(--bg)
 }
 
 .nav__home {
@@ -165,7 +163,7 @@ a {
 }
 
 .ul:hover::after,
-.ul[aria-current]::after {
+.ul:focus-visible::after {
   transform: scaleX(1)
 }
 
@@ -428,12 +426,16 @@ a {
 
 /* About hero */
 .about {
-  min-height: calc(100svh - var(--nav))
+  height: calc(100svh - var(--nav));
+  min-height: calc(100svh - var(--nav));
+  align-items: center;
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+  overflow: hidden
 }
 
 .about__photo {
   grid-column: 2/6;
-  align-self: center;
   aspect-ratio: 1/1;
 }
 
@@ -443,16 +445,16 @@ a {
 
 .about__info {
   grid-column: 7/-1;
-  align-self: center;
   display: grid;
-  gap: 1.25rem;
+  gap: clamp(.85rem, 1.5vw, 1.25rem);
   justify-items: start
 }
 
 .about h1 {
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 1;
-  letter-spacing: -.02em
+  max-width: 8em;
+  font-size: clamp(2.75rem, 4.8vw, 4.75rem);
+  line-height: .96;
+  letter-spacing: -.035em
 }
 
 .about__role {
@@ -461,8 +463,17 @@ a {
 }
 
 .about__bio {
-  max-width: 34em;
+  max-width: 38em;
+  font-size: clamp(.95rem, 1.15vw, 1.125rem);
+  line-height: 1.55;
   color: var(--muted)
+}
+
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .5rem
 }
 
 .link {
@@ -476,8 +487,25 @@ a {
 }
 
 /* Contact */
+.contact-viewport {
+  height: calc(100svh - var(--nav));
+  min-height: calc(100svh - var(--nav));
+  display: block;
+  overflow: hidden;
+  scroll-margin-top: 0
+}
+
 .contact {
-  margin-top: clamp(4rem, 9vw, 8rem)
+  height: 100%;
+  min-height: 0;
+  margin-top: 0;
+  align-content: center;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(1.25rem, 3vw, 2.5rem)
+}
+
+.contact::before {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem)
 }
 
 .contact__intro {
@@ -552,6 +580,11 @@ a {
 .btn:hover {
   background: transparent;
   color: var(--ink)
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: .65
 }
 
 .form__status {
@@ -910,21 +943,122 @@ a {
   }
 
   .about {
-    min-height: 0
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+    row-gap: clamp(2rem, 4svh, 3rem);
+    align-content: start;
+    padding-top: clamp(3.5rem, 8svh, 5.5rem);
+    padding-bottom: clamp(3.5rem, 8svh, 5.5rem)
+  }
+
+  .nav {
+    margin-bottom: clamp(1.5rem, 4svh, 3rem)
   }
 
   .about__photo {
     grid-column: 1/-1;
-    height: 70svh
+    width: 100%;
+    max-width: 42rem;
+    height: clamp(26rem, 48svh, 34rem);
+    justify-self: start;
+    align-self: start;
+    aspect-ratio: auto;
+    background: transparent
+  }
+
+  .about__photo img {
+    object-fit: contain;
+    object-position: left center
   }
 
   .about__info {
-    grid-column: 1/-1
+    grid-column: 1/-1;
+    max-width: 48rem;
+    justify-self: start;
+    align-self: start;
+    gap: clamp(1.25rem, 3vw, 1.75rem)
+  }
+
+  .about h1 {
+    max-width: none;
+    font-size: clamp(3.25rem, 7vw, 5.25rem);
+    line-height: .98;
+    white-space: nowrap;
+    letter-spacing: -.035em
+  }
+
+  .about__bio {
+    max-width: 48rem;
+    font-size: 1.25rem;
+    line-height: 1.55
+  }
+
+  .about__actions {
+    width: fit-content;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: .75rem;
+    margin-top: .25rem
+  }
+
+  .about__actions .hero__cta {
+    width: fit-content
+  }
+
+  .contact-viewport {
+    height: auto;
+    min-height: 0;
+    overflow: visible
+  }
+
+  .contact {
+    height: auto;
+    min-height: 0;
+    align-content: start;
+    row-gap: clamp(2rem, 4svh, 3rem);
+    padding-top: clamp(3.5rem, 8svh, 5.5rem);
+    padding-bottom: clamp(3.5rem, 8svh, 5.5rem)
   }
 
   .contact__intro,
   .form {
     grid-column: 1/-1
+  }
+
+  .contact__intro {
+    max-width: 48rem;
+    justify-self: start;
+    gap: 1.25rem
+  }
+
+  .contact h2 {
+    font-size: clamp(2.75rem, 6vw, 4.25rem)
+  }
+
+  .contact__intro p {
+    font-size: 1.25rem;
+    line-height: 1.55
+  }
+
+  .form {
+    max-width: 48rem;
+    justify-self: start;
+    gap: 1.25rem
+  }
+
+  .form :is(input, textarea) {
+    font-size: 1rem
+  }
+
+  .form ::placeholder {
+    font-size: .9375rem
+  }
+
+  .foot {
+    margin-top: 0;
+    padding-top: clamp(2rem, 5svh, 3rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2rem)
   }
 
   .meta>div {
@@ -948,6 +1082,7 @@ a {
   .swatch {
     grid-column: span 6
   }
+
 }
 
 /* Mobile */
@@ -977,6 +1112,10 @@ a {
     min-height: 44px;
     display: inline-flex;
     align-items: center
+  }
+
+  .nav {
+    margin-bottom: clamp(4rem, 9svh, 6rem)
   }
 
   .nav__links a {
@@ -1044,6 +1183,119 @@ a {
 
   .hero__intro {
     font-size: 1.3rem
+  }
+
+  .about {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+    row-gap: 1rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem
+  }
+
+  .about__photo {
+    grid-column: 1/-1;
+    width: 100%;
+    max-width: 18rem;
+    height: 15rem;
+    justify-self: start;
+    aspect-ratio: auto;
+    background: transparent
+  }
+
+  .about__photo img {
+    object-fit: contain;
+    object-position: left center
+  }
+
+  .about__info {
+    grid-column: 1/-1;
+    align-self: start;
+    gap: .65rem
+  }
+
+  .about h1 {
+    max-width: none;
+    font-size: clamp(1.5rem, 7.8vw, 1.875rem);
+    line-height: 1.05;
+    white-space: nowrap;
+    letter-spacing: -.035em
+  }
+
+  .about__bio {
+    max-width: none;
+    font-size: .9375rem;
+    line-height: 1.42
+  }
+
+  .about__actions {
+    width: fit-content;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: .5rem;
+    margin-top: .35rem
+  }
+
+  .about__actions .hero__cta {
+    width: fit-content;
+    min-height: 44px;
+    justify-content: center
+  }
+
+  .contact-viewport {
+    height: auto;
+    min-height: 0;
+    overflow: visible
+  }
+
+  .contact {
+    height: auto;
+    row-gap: 1rem;
+    align-content: start;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem
+  }
+
+  .contact__intro {
+    gap: .65rem
+  }
+
+  .contact h2 {
+    font-size: clamp(1.625rem, 7.8vw, 1.875rem);
+    line-height: 1.05
+  }
+
+  .contact__intro p {
+    font-size: .9375rem;
+    line-height: 1.42
+  }
+
+  .form {
+    gap: 1rem
+  }
+
+  .form :is(input, textarea) {
+    font-size: .875rem
+  }
+
+  .form ::placeholder {
+    font-size: .8125rem
+  }
+
+  .form textarea {
+    min-height: 4rem
+  }
+
+  .btn {
+    font-size: .875rem
+  }
+
+  .foot {
+    margin-top: 0;
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem
   }
 
   .card {

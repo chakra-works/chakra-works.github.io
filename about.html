@@ -6,20 +6,30 @@
 <title>About — Subhodeep Chakraborty</title>
 <meta name="description" content="About Subhodeep Chakraborty, an independent visual designer building brand identities, websites and social media for small businesses. Get in touch to start a project.">
 <meta name="theme-color" content="#f6f5f2">
-<link rel="icon" href="chakra.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Subhodeep Chakraborty">
+<meta property="og:title" content="About — Subhodeep Chakraborty">
+<meta property="og:description" content="Independent visual designer building brand identities, websites and social media for small businesses.">
+<meta property="og:url" content="https://chkradesign.github.io/about.html">
+<meta property="og:image" content="https://chkradesign.github.io/assets/pic.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About — Subhodeep Chakraborty">
+<meta name="twitter:description" content="Independent visual designer building brand identities, websites and social media for small businesses.">
+<meta name="twitter:image" content="https://chkradesign.github.io/assets/pic.jpeg">
+<link rel="canonical" href="https://chkradesign.github.io/about.html">
+<link rel="icon" href="assets/chakra.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="grid nav">
   <a class="nav__home" href="index.html" aria-label="Chakra, home"><img src="assets/chakra-logo.svg" alt="" width="185" height="48"></a>
   <nav class="nav__links" aria-label="Main">
-    <a class="ul" href="about.html" aria-current="page">About</a>
+    <a class="ul" href="about.html">About</a>
     <a class="ul" href="about.html#contact">Contact</a>
   </nav>
 </header>
@@ -27,40 +37,58 @@
 <main id="main">
   <section class="grid about">
     <div class="media about__photo">
-      <img src="assets/pic.jpeg" alt="Portrait of the designer">
+      <img src="assets/pic.jpeg" alt="Portrait of Subhodeep Chakraborty">
     </div>
     <div class="about__info">
       <p class="label">About</p>
       <h1>Subhodeep Chakraborty</h1>
-      <p class="about__role">Independent visual designer building brand identities, websites and social media for small businesses.</p>
-      <p class="about__bio">I work with founders and small teams who want their business to look as considered as it feels. My process is simple: listen closely, design with restraint, and build only what the brand needs. From a first logo to a full website, I care about clarity, consistency and craft.</p>
-      <a class="link" href="#contact">Start a project ↓</a>
+      <p class="about__bio">I'm a graphic designer based in Kolkata, India, specializing in brand identity design, from logos and visual systems to packaging, and everything print and digital. Apart from design, I have a fairly wide range of interests from films to food to history to philosophy and most importantly, people. I enjoy sketching, cooking, getting out of the house whenever I can. I'm also quite talkative when something interests me, and have a habit of getting carried away with stories.</p>
+      <div class="about__actions" aria-label="About actions">
+        <a class="hero__cta hero__cta--primary" href="#contact">Get a free brand review <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="grid rule contact" id="contact">
-    <div class="contact__intro">
-      <p class="label">Contact</p>
-      <h2>Let's build your brand.</h2>
-      <p>Tell me a little about your business and what you need. I usually reply within one day.</p>
-    </div>
-    <form class="form" data-contact-form data-email="hello@example.com">
-      <div class="field"><label class="label" for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="What I should call you" required></div>
-      <div class="field"><label class="label" for="contact-info">Contact</label><input id="contact-info" name="contact" placeholder="Email or phone number" required></div>
-      <div class="field"><label class="label" for="message">Project overview</label><textarea id="message" name="message" rows="5" placeholder="Any and all information you can share about your project" required></textarea></div>
-      <button class="btn" type="submit">Send message →</button>
-      <p class="form__status" aria-live="polite"></p>
-    </form>
-  </section>
+  <div class="contact-viewport" id="contact">
+    <section class="grid rule contact" aria-label="Free brand review contact section">
+      <div class="contact__intro">
+        <p class="label">Contact</p>
+        <h2>Free brand review.</h2>
+        <p>Send me a little about your brand and I’ll put together a one-page document of how it comes across, including priority fixes and a clear direction forward. Prefer to talk it through first? I’m also available for a free introductory call. I usually reply within one day.</p>
+      </div>
+      <form class="form" action="https://formsubmit.co/dcd3418ca333962d711885d493fa89a8" method="POST" data-contact-form data-email="dcd3418ca333962d711885d493fa89a8">
+        <input type="hidden" name="_subject" value="New portfolio enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <div class="field"><label class="label" for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="What I should call you" required></div>
+        <div class="field"><label class="label" for="contact-info">Contact</label><input id="contact-info" name="contact" placeholder="Email or phone number" required></div>
+        <div class="field"><label class="label" for="message">Brand or project overview</label><textarea id="message" name="message" rows="5" placeholder="Your website or social links, what the brand offers, who it serves, and what feels unclear or off" required></textarea></div>
+        <button class="btn" type="submit">Send message →</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
 </main>
 
 <footer class="grid rule foot">
-  <p class="foot__copy">© Subhodeep Chakraborty</p>
+  <p class="foot__copy">© 2026 Subhodeep Chakraborty</p>
   <ul class="soc">
-    <li><a href="https://www.behance.net/" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="15.5">Bē</text></svg></a></li>
-    <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><text x="12" y="15.5">in</text></svg></a></li>
-    <li><a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a></li>
-    <li><a href="mailto:hello@example.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+    <li><a href="https://www.behance.net/subhodeepchakro" aria-label="Behance" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" /><text x="12" y="15.5">Bē</text>
+        </svg></a></li>
+    <li><a href="https://www.linkedin.com/in/chakrabortysubho/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" /><text x="12" y="15.5">in</text>
+        </svg></a></li>
+    <li><a href="https://www.instagram.com/chakro.png/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r=".5" />
+        </svg></a></li>
+    <li><a href="mailto:chkrabortysubho678@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg></a></li>
   </ul>
 </footer>
 </body>
