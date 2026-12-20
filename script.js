@@ -106,6 +106,8 @@
     if (!form.reportValidity()) return;
     button.disabled = true;
     status.textContent = "Sending...";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     try {
       const response = await fetch(
         `https://formsubmit.co/ajax/${form.dataset.email}`,
@@ -113,8 +115,10 @@
           method: "POST",
           headers: { Accept: "application/json" },
           body: new FormData(form),
+          signal: controller.signal,
         },
       );
+      clearTimeout(timeout);
       const result = await response.json();
       if (
         !response.ok ||
@@ -133,6 +137,7 @@
       status.textContent =
         "Sorry, your message could not be sent. Please try again or email chkrabortysubho678@gmail.com.";
     } finally {
+      clearTimeout(timeout);
       button.disabled = false;
     }
   });

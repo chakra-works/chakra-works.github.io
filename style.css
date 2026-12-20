@@ -288,15 +288,83 @@ a {
   font-size: .9em
 }
 
-.arrow-icon {
+.arrow-symbol {
+  position: relative;
+  display: inline-block;
   width: 1em;
   height: 1em;
   flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round
+  line-height: 1
+}
+
+.arrow-symbol::before,
+.arrow-symbol::after {
+  content: "";
+  position: absolute;
+  display: block;
+  border: 0 solid currentColor
+}
+
+.arrow-down::before,
+.arrow-right::before,
+.arrow-ne::before {
+  background: currentColor
+}
+
+.arrow-down {
+  width: .8em
+}
+
+.arrow-down::before {
+  left: calc(50% - .5px);
+  top: .05em;
+  width: 1px;
+  height: .75em
+}
+
+.arrow-down::after {
+  left: .18em;
+  bottom: .12em;
+  width: .44em;
+  height: .44em;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  transform: rotate(45deg)
+}
+
+.arrow-right::before {
+  left: .05em;
+  top: calc(50% - .5px);
+  width: .75em;
+  height: 1px
+}
+
+.arrow-right::after {
+  right: .12em;
+  top: .18em;
+  width: .44em;
+  height: .44em;
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform: rotate(45deg)
+}
+
+.arrow-ne::before {
+  left: .12em;
+  bottom: .12em;
+  width: .82em;
+  height: 1px;
+  transform: rotate(-45deg);
+  transform-origin: left center
+}
+
+.arrow-ne::after {
+  right: .08em;
+  top: .08em;
+  width: .42em;
+  height: .42em;
+  border-top-width: 1px;
+  border-right-width: 1px
 }
 
 .hero__cta:focus-visible {
@@ -1153,13 +1221,21 @@ a {
   }
 
   .soc a {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 44px;
+    height: 44px;
   }
 
   .soc svg {
-    width: 12px;
-    height: 12px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .foot__copy {
+    font-size: .875rem;
+  }
+
+  .soc {
+    gap: .875rem;
   }
 
   .hero {
