@@ -234,7 +234,13 @@
   position: absolute;
   right: clamp(1.25rem, 3vw, 2.5rem);
   bottom: clamp(1.25rem, 3vw, 2.5rem);
-  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .case-study .foot {

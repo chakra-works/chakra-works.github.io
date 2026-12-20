@@ -288,6 +288,17 @@ a {
   font-size: .9em
 }
 
+.arrow-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
 .hero__cta:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px
@@ -566,6 +577,9 @@ a {
 
 .btn {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
   padding: .9rem 1.75rem;
   font: inherit;
   font-weight: 500;

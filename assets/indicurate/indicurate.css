@@ -46,3 +46,20 @@
 .indicurate .panel--sienna {
   background: #773D24;
 }
+
+@media (max-width: 640px) {
+  .indicurate .panel--cover {
+    aspect-ratio: 720 / 768;
+  }
+
+  .indicurate .panel--cover > img:first-child {
+    object-fit: contain;
+  }
+
+  .indicurate .panel--cover .panel--cover-logo {
+    width: 68%;
+    height: 68%;
+    max-width: none;
+    max-height: none;
+  }
+}
