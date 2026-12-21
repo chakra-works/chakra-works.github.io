@@ -113,64 +113,27 @@
         `https://formsubmit.co/ajax/${form.dataset.email}`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
           signal: controller.signal,
         },
       );
-
-      const responseText = await response.text();
-      let result;
-      try {
-        result = responseText ? JSON.parse(responseText) : null;
-      } catch {
-        result = responseText;
-      }
-
-      if (!response.ok) {
-        const message =
-          result && typeof result === "object"
-            ? result.message || result.error
-            : result;
-        throw new Error(
-          `FormSubmit returned HTTP ${response.status}${message ? `: ${message}` : ""}`,
-        );
-      }
-
-      const success =
-        result &&
-        typeof result === "object" &&
-        (result.success === true ||
+      clearTimeout(timeout);
+      const result = await response.json();
+      if (
+        !response.ok ||
+        !(
+          result.success === true ||
           result.success === "true" ||
-          result.success === "success");
-      const plainSuccess =
-        typeof result === "string" &&
-        (result === "true" ||
-          result === "success");
-
-      if (!success && !plainSuccess) {
-        const message =
-          result && typeof result === "object"
-            ? result.message || result.error
-            : result;
-        throw new Error(
-          `FormSubmit rejected the submission${message ? `: ${message}` : "."}`,
-        );
+          result.success === "success"
+        )
+      ) {
+        throw new Error("The form service rejected the submission.");
       }
       form.reset();
       status.textContent =
         "Message sent successfully. Thanks for reaching out — I'll contact you soon.";
-    } catch (error) {
-      if (error.name === "AbortError") {
-        console.error("FormSubmit request timed out.", error);
-      } else if (error instanceof TypeError) {
-        console.error("FormSubmit network error.", error);
-      } else {
-        console.error("FormSubmit submission failed.", error);
-      }
+    } catch {
       status.textContent =
         "Sorry, your message could not be sent. Please try again or email chkrabortysubho678@gmail.com.";
     } finally {
