@@ -1,3 +1,96 @@
+/* Shared page loader */
+(() => {
+  let loader = document.querySelector(".page-loader");
+  if (!loader) return;
+  document.body.classList.add("is-loading");
+
+  let start = performance.now();
+  let hidden = false;
+  const minimumDisplay = matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 600
+    : 2000;
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => loader.classList.add("is-playing"));
+  });
+
+  const hideLoader = () => {
+    if (hidden) return;
+    hidden = true;
+    const elapsed = performance.now() - start;
+    const remaining = Math.max(0, minimumDisplay - elapsed);
+    setTimeout(() => {
+      loader.classList.add("is-hidden");
+      setTimeout(() => {
+        document.body.classList.remove("is-loading");
+        loader.remove();
+      }, 400);
+    }, remaining);
+  };
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    addEventListener("load", hideLoader, { once: true });
+  }
+
+  document.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        link.target ||
+        link.hasAttribute("download")
+      ) {
+        return;
+      }
+
+      const destination = new URL(link.href, location.href);
+      if (
+        destination.origin !== location.origin ||
+        (destination.pathname === location.pathname &&
+          destination.hash)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      if (!loader.isConnected) {
+        loader = document.createElement("div");
+        loader.className = "page-loader";
+        loader.setAttribute("role", "status");
+        loader.setAttribute("aria-label", "Loading");
+        loader.setAttribute("aria-live", "polite");
+        loader.innerHTML =
+          '<span class="page-loader__mark" aria-hidden="true"></span>';
+        document.body.prepend(loader);
+      }
+      loader.classList.remove("is-hidden");
+      loader.classList.remove("is-playing");
+      document.body.classList.add("is-loading");
+      start = performance.now();
+      hidden = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          location.href = destination.href;
+        });
+      });
+    });
+  });
+
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      loader.classList.add("is-hidden");
+      document.body.classList.remove("is-loading");
+      hidden = true;
+    }
+  });
+})();
+
 /* Scroll reveal */
 (() => {
   if (!("IntersectionObserver" in window)) return;
