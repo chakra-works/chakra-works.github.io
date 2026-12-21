@@ -147,16 +147,6 @@
   object-position: center;
 }
 
-.brand .meaning {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-
-.brand .meaning img {
-  object-fit: contain;
-  background: #f3f3ef;
-}
-
 .brand .quote p {
   font-family: inherit;
 }
@@ -489,10 +479,6 @@
     height: 62%;
     max-width: 9.5rem;
     max-height: 9.5rem;
-  }
-
-  .brand .meaning {
-    aspect-ratio: 1 / 1;
   }
 
   .brand .swatch {
