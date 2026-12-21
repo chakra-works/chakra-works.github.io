@@ -669,6 +669,14 @@ a {
   opacity: .65
 }
 
+.btn__arrow {
+  display: inline-block;
+  margin-left: .1rem;
+  font-size: 1.1em;
+  line-height: 1;
+  transform: translateY(-.03em)
+}
+
 .form__status {
   min-height: 1.5em;
   color: var(--muted)

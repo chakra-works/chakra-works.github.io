@@ -95,7 +95,7 @@
   scheduleUpdate();
 })();
 
-/* Contact form: submit to FormSubmit and show in-page feedback */
+/* Contact form: submit to Formspree and show in-page feedback */
 (() => {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
@@ -109,15 +109,12 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
     try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${form.dataset.email}`,
-        {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form),
-          signal: controller.signal,
-        },
-      );
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+        signal: controller.signal,
+      });
       clearTimeout(timeout);
       const responseText = await response.text();
       let result;
@@ -130,31 +127,30 @@
       if (!response.ok) {
         const message =
           result && typeof result === "object"
-            ? result.message || result.error
+            ? result.error ||
+              (Array.isArray(result.errors)
+                ? result.errors.map((item) => item.message).join(", ")
+                : null)
             : result;
         throw new Error(
-          `FormSubmit returned HTTP ${response.status}${message ? `: ${message}` : ""}`,
+          `Formspree returned HTTP ${response.status}${message ? `: ${message}` : ""}`,
         );
       }
 
-      const success =
-        result &&
-        typeof result === "object" &&
-        (result.success === true ||
-          result.success === "true" ||
-          result.success === "success");
-      const plainSuccess =
-        typeof result === "string" &&
-        (result === "true" ||
-          result === "success");
-
-      if (!success && !plainSuccess) {
+      if (
+        !result ||
+        typeof result !== "object" ||
+        result.ok !== true
+      ) {
         const message =
           result && typeof result === "object"
-            ? result.message || result.error
+            ? result.error ||
+              (Array.isArray(result.errors)
+                ? result.errors.map((item) => item.message).join(", ")
+                : null)
             : result;
         throw new Error(
-          `FormSubmit rejected the submission${message ? `: ${message}` : "."}`,
+          `Formspree rejected the submission${message ? `: ${message}` : "."}`,
         );
       }
       form.reset();
@@ -162,11 +158,11 @@
         "Message sent successfully. Thanks for reaching out — I'll contact you soon.";
     } catch (error) {
       if (error.name === "AbortError") {
-        console.error("FormSubmit request timed out.", error);
+        console.error("Formspree request timed out.", error);
       } else if (error instanceof TypeError) {
-        console.error("FormSubmit network error.", error);
+        console.error("Formspree network error.", error);
       } else {
-        console.error("FormSubmit submission failed.", error);
+        console.error("Formspree submission failed.", error);
       }
       status.textContent =
         "Sorry, your message could not be sent. Please try again or email chkrabortysubho678@gmail.com.";
